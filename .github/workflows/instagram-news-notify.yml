@@ -1,0 +1,38 @@
+name: Notify Make of website news changes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'bizjetpilot-homepage/bizjetpilot-homepage/content/news/*.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Notify Make
+        env:
+          MAKE_NEWS_WEBHOOK_URL: ${{ secrets.MAKE_NEWS_WEBHOOK_URL }}
+          MAKE_NEWS_WEBHOOK_KEY: ${{ secrets.MAKE_NEWS_WEBHOOK_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${MAKE_NEWS_WEBHOOK_URL:?Missing Make webhook URL}"
+          : "${MAKE_NEWS_WEBHOOK_KEY:?Missing Make webhook key}"
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            test_mode=true
+          else
+            test_mode=false
+          fi
+          payload=$(jq -cn --arg commit "$GITHUB_SHA" --argjson test "$test_mode" '{commit: $commit, test: $test}')
+          curl --fail --silent --show-error --max-time 30 \
+            --output /dev/null \
+            --header 'Content-Type: application/json' \
+            --header "x-make-apikey: $MAKE_NEWS_WEBHOOK_KEY" \
+            --data-binary "$payload" \
+            "$MAKE_NEWS_WEBHOOK_URL"
