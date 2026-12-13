@@ -121,7 +121,13 @@ if (image && !image[2].startsWith('/')) image[2] = '/' + image[2];
   return output.join('\n');
 }
 function read(type){return fs.readdirSync(path.join(root,'content',type)).filter(x=>x.endsWith('.json')).map(f=>{let x=JSON.parse(fs.readFileSync(path.join(root,'content',type,f)));x.slug=slug(x.slug||f.replace('.json',''));x.type=type;return x}).filter(x=>x.status==='published').sort((a,b)=>(b.date||'').localeCompare(a.date||''));}
-const all={news:read('news'),reviews:read('reviews'),tutorials:read('tutorials'),streams:read('streams')};
+const all={
+  news:read('news'),
+  reviews:read('reviews'),
+  tutorials:read('tutorials'),
+  streams:read('streams'),
+  resources:read('resources')
+};
 const now = new Date();
 
 const upcomingStreams = all.streams
@@ -214,7 +220,186 @@ const tutorialAircraft = [
     image: '/assets/aircraft/General-Flight-Simulation.jpg'
   }
 ];
-function tutorialLanding() {
+function resourceCard(x) {
+  const icons = {
+    'External Website': '↗',
+    'Downloadable Document': '↓',
+    'Reference Article': '▤'
+  };
+
+  const labels = {
+    'External Website': 'Visit Website ↗',
+    'Downloadable Document': 'View Download ↓',
+    'Reference Article': 'Read Article →'
+  };
+
+  const media = x.thumbnail
+    ? `<img src="${esc(x.thumbnail)}"
+        alt="${esc(x.title)}"
+        loading="lazy"
+        style="width:100%;height:100%;object-fit:cover">`
+    : `<div class="mediaicon">
+        ${icons[x.resource_type] || '◈'}
+       </div>`;
+
+  return `
+    <a class="card"
+       href="/resources/${x.slug}/"
+       data-category="${esc(x.category)}">
+      <div class="cardmedia">${media}</div>
+      <div class="cardbody">
+        ${pill(x.category)}
+        <h3>${esc(x.title)}</h3>
+        ${x.provider
+          ? `<p><strong>${esc(x.provider)}</strong></p>`
+          : ''}
+        <p>${esc(x.summary || '')}</p>
+        ${x.aircraft ? pill(x.aircraft) : ''}
+        ${x.simulator ? pill(x.simulator) : ''}
+        <p>${esc(x.resource_type || '')}</p>
+        <span class="cardmore">
+          ${labels[x.resource_type] || 'View Resource →'}
+        </span>
+      </div>
+    </a>`;
+}
+  function resourcesLanding() {
+  const categories = [
+    'Flight Simulators',
+    'Flight Planning & Navigation',
+    'Aircraft Resources',
+    'Checklists & Quick Reference Guides',
+    'Online Flying',
+    'Flight Simulation Utilities',
+    'Aircraft Developers',
+    'Airports & Scenery'
+  ];
+
+  const items = [...all.resources].sort(
+    (a, b) => a.title.localeCompare(b.title)
+  );
+
+  return `
+    <div class="wrap interior">
+      <div class="pagetop">
+        <span class="eyebrow">FLIGHT SIM TOOLKIT</span>
+        <h1>Resources</h1>
+        <p>Explore our growing collection of useful websites,
+        flight planning tools, aircraft documentation,
+        downloadable guides and reference material for
+        virtual business aviation.</p>
+      </div>
+
+      <div class="filterrow">
+        <label for="search">Search resources</label>
+        <input id="search" type="search"
+          placeholder="Search resources…" data-filter>
+      </div>
+
+      <div class="filterrow">
+        <label for="resource-category">Filter by category</label>
+        <select id="resource-category" data-category-filter>
+          <option value="">All Categories</option>
+          ${categories.map(category => `
+            <option value="${esc(category)}">
+              ${esc(category)}
+            </option>
+          `).join('')}
+        </select>
+      </div>
+
+      <div class="cards" data-list>
+        ${items.length
+          ? items.map(resourceCard).join('')
+          : '<div class="empty">New resources are coming soon. Check back for updates.</div>'}
+      </div>
+
+      <p class="noresults" hidden>
+        No matching resources found.
+      </p>
+
+      <section class="section panel">
+        <h2>About our Resources</h2>
+        <p>BizJet Pilot brings together useful resources
+        for the virtual business aviation community.
+        Third-party products, services and documentation
+        remain the property of their respective providers.</p>
+      </section>
+    </div>`;
+}
+  function resourcePage(x) {
+  return `
+    <div class="wrap article">
+      <a class="back" href="/resources/">
+        ← All Resources
+      </a>
+
+      <span class="eyebrow">${esc(x.category)}</span>
+      <h1>${esc(x.title)}</h1>
+
+      <p class="lede">${esc(x.summary || '')}</p>
+
+      <div class="meta">
+        ${x.provider ? 'Provided by ' + esc(x.provider) : ''}
+      </div>
+
+      <div>
+        ${x.resource_type ? pill(x.resource_type) : ''}
+        ${x.aircraft ? pill(x.aircraft) : ''}
+        ${x.simulator ? pill(x.simulator) : ''}
+      </div>
+
+      ${x.thumbnail
+        ? `<figure class="article-image">
+            <img src="${esc(x.thumbnail)}"
+              alt="${esc(x.title)}">
+           </figure>`
+        : ''}
+
+      <div class="articlebody">
+        ${md(x.body)}
+      </div>
+
+      <div class="actions">
+        ${x.website_url
+          ? `<a class="btn"
+                href="${esc(x.website_url)}"
+                target="_blank"
+                rel="noopener noreferrer">
+                Visit Website ↗
+             </a>`
+          : ''}
+
+        ${x.pdf_url
+          ? `<a class="btn outline"
+                href="${esc(x.pdf_url)}"
+                target="_blank"
+                rel="noopener noreferrer">
+                Download PDF ↓
+             </a>`
+          : ''}
+      </div>
+
+      <p>
+        <a class="back" href="/resources/">
+          ← Back to Resources
+        </a>
+      </p>
+    </div>`;
+}
+
+for (const x of all.resources) {
+  write(
+    '/resources/' + x.slug + '/',
+    shell(
+      x.title,
+      resourcePage(x),
+      'Resources',
+      x.summary || desc
+    )
+  );
+}
+  function tutorialLanding() {
   return `
     <div class="wrap interior">
       <div class="pagetop">
@@ -317,7 +502,10 @@ write('/live-streams/',shell('Live Streams',`<div class="wrap interior"><div cla
   return !Number.isNaN(departure.getTime()) && departure < now;
 }).map(card).join('') || '<p class="empty">No previous livestreams available yet.</p>'}</div></div>`,'Live Streams'));
 for(const x of all.streams){write('/live-streams/'+x.slug+'/',shell(x.title,`<div class="wrap article"><a class="back" href="/live-streams/">← Live Streams</a><h1>${esc(x.title)}</h1><img class="wideimage" src="${esc(x.generatedThumbnail || '/assets/livestream-template.png')}" alt="Live stream artwork"><p>${esc(x.summary)}</p><dl class="flightdata"><dt>From</dt><dd>${esc(x.from)}</dd><dt>To</dt><dd>${esc(x.to)}</dd><dt>Aircraft</dt><dd>${esc(x.aircraft)}</dd><dt>Simulator</dt><dd>${esc(x.simulator)}</dd><dt>Date / UTC</dt><dd>${esc(x.date)} ${esc(x.time_utc)}</dd></dl>${x.youtube_url?`<a class="btn" href="${esc(x.youtube_url)}">Watch on YouTube ↗</a>`:''}${x.twitch_url?`<a class="btn outline" href="${esc(x.twitch_url)}">Watch on Twitch ↗</a>`:''}</div>`,'Live Streams'))}
-write('/resources/',shell('Resources',`<div class="wrap interior"><div class="pagetop"><span class="eyebrow">FLIGHT SIM TOOLKIT</span><h1>Resources</h1><p>Useful starting points for business jet flight simulation. External services are independent of BizJet Pilot.</p></div><div class="cards">${[['Microsoft Flight Simulator','https://www.flightsimulator.com/','Official Microsoft Flight Simulator news and updates.'],['X-Plane','https://www.x-plane.com/','Official X-Plane simulator information.'],['SimBrief','https://www.simbrief.com/','Flight planning and operational flight plans.'],['VATSIM','https://vatsim.net/','Online air traffic control network.'],['Navigraph','https://navigraph.com/','Navigation charts and data services.'],['Little Navmap','https://albar965.github.io/littlenavmap.html','Free flight planning and moving-map software.']].map(([t,u,d])=>`<a class="card resource" href="${u}" target="_blank" rel="noopener noreferrer"><div class="cardbody"><h3>${t} ↗</h3><p>${d}</p></div></a>`).join('')}</div></div>`,'Resources'));
+write(
+  '/resources/',
+  shell('Resources', resourcesLanding(), 'Resources')
+);
 write('/contact/',shell('Contact',`<div class="wrap interior narrow"><div class="pagetop"><span class="eyebrow">GET IN TOUCH</span><h1>Contact BizJet Pilot</h1><p>News tips, review enquiries, developer announcements, collaboration opportunities or feedback are all welcome.</p></div><div class="panel"><h2>Send an enquiry</h2><p>Email us at contact@bizjetpilot.me.</p><a class="btn" href="mailto:contact@bizjetpilot.me">Email BizJet Pilot</a></div><section class="panel contact-form-panel" aria-labelledby="form-title">
 <h2 id="form-title">Send us a message</h2>
 <p>Use this form to get in touch directly from the website.</p>
