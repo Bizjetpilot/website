@@ -1,0 +1,13 @@
+{
+  "title": "VATSIM",
+  "slug": "vatsim",
+  "status": "published",
+  "date": "2026-12-13",
+  "category": "Online Flying",
+  "resource_type": "External Website",
+  "aircraft": "General Flight Simulation",
+  "simulator": "MSFS 2024 & X-Plane 12",
+  "provider": "Vatsim",
+  "summary": "A worldwide online flying network providing live air traffic control and realistic aviation communications.",
+  "website_url": "https://vatsim.net/"
+}
