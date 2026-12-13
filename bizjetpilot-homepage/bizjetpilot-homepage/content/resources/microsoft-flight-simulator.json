@@ -1,0 +1,13 @@
+{
+  "title": "Microsoft Flight Simulator",
+  "slug": "microsoft-flight-simulator",
+  "status": "published",
+  "date": "2026-12-13",
+  "category": "Flight Simulators",
+  "resource_type": "External Website",
+  "aircraft": "General Flight Simulation",
+  "simulator": "MSFS 2024",
+  "provider": "Microsoft",
+  "summary": "Official simulator information, development news and updates for Microsoft Flight Simulator.",
+  "website_url": "https://www.flightsimulator.com/"
+}
