@@ -158,8 +158,155 @@ let streamFeature=`<section class="section streamfeature"><div><span class="eyeb
      <p>${esc(nextStream.date)} at ${esc(nextStream.time_utc)} UTC</p>`
   : '<p>No upcoming livestreams are currently scheduled. Check back soon!</p>'}<a class="btn" href="/live-streams/">See live-stream schedule →</a></div><a href="/live-streams/"><img src="${esc(nextStream?.generatedThumbnail || '/assets/livestream-template.png')}" alt="${esc(nextStream?.title || 'BizJet Pilot live stream announcement artwork')}"></a></section>`;
 write('/',shell('Home',hero+`<div class="wrap"><div class="quicklinks"><a href="/news/">✈ <b>Latest News</b><small>Sim and aviation updates</small></a><a href="/reviews/">☆ <b>In-depth Reviews</b><small>Aircraft and add-ons</small></a><a href="/tutorials/">◈ <b>Tutorials</b><small>Procedures and systems</small></a><a href="/live-streams/">◉ <b>Live Streams</b><small>Fly along on YouTube and Twitch</small></a></div><section class="section panel" aria-labelledby="mission-title"><h2 id="mission-title" class="green">Our Mission</h2><p>To make virtual business aviation more accessible, understandable and enjoyable through professional presentation, informative tutorials, realistic flight operations and trusted resources.</p></section>${section('Latest News',all.news,'/news/')}${section('Featured Reviews',all.reviews,'/reviews/')}${streamFeature}${section('Tutorials',all.tutorials,'/tutorials/')}</div>`,'Home'));
+const tutorialAircraft = [
+  {
+    name: 'iniBuilds Global Jet',
+    slug: 'global-jet',
+    simulator: 'MSFS 2024',
+    image: '/assets/aircraft/Global-Jet.jpg'
+  },
+  {
+    name: 'Cessna Citation Longitude',
+    slug: 'citation-longitude',
+    simulator: 'MSFS 2024',
+    image: '/assets/aircraft/Cessna-Longitude.jpg'
+  },
+  {
+    name: 'Cirrus Vision Jet SF50',
+    slug: 'vision-jet-sf50',
+    simulator: 'MSFS 2024',
+    image: '/assets/aircraft/Cirrus-SF50.jpg'
+  },
+  {
+    name: 'Embraer Praetor 600',
+    slug: 'praetor-600',
+    simulator: 'MSFS 2024',
+    image: '/assets/aircraft/Praetor-600.jpg'
+  },
+  {
+    name: 'Embraer Phenom 300E',
+    slug: 'phenom-300e',
+    simulator: 'MSFS 2024',
+    image: '/assets/aircraft/Phenom-300E.jpg'
+  },
+  {
+    name: 'Cessna Citation X',
+    slug: 'citation-x',
+    simulator: 'MSFS 2024',
+    image: '/assets/aircraft/Cessna-Citation-X.jpg'
+  },
+  {
+    name: 'Bombardier Challenger 650',
+    slug: 'challenger-650',
+    simulator: 'X-Plane 12',
+    image: '/assets/aircraft/Challenger-650.jpg'
+  },
+  {
+    name: 'Airbus ACJ',
+    slug: 'airbus-acj',
+    simulator: 'MSFS 2024',
+    image: '/assets/aircraft/Airbus-A319-ACJ.jpg'
+  },
+  {
+    name: 'General Flight Simulation',
+    slug: 'general-flight-simulation',
+    simulator: 'MSFS 2024 & X-Plane 12',
+    image: '/assets/aircraft/General-Flight-Simulation.jpg'
+  }
+];
+function tutorialLanding() {
+  return `
+    <div class="wrap interior">
+      <div class="pagetop">
+        <span class="eyebrow">BIZJET PILOT FLIGHT TRAINING</span>
+        <h1>Tutorials</h1>
+        <p>Practical guides to aircraft systems, avionics, flight planning and business jet operations. Select your aircraft or explore our general flight simulation tutorials.</p>
+      </div>
+
+      <div class="filterrow">
+        <label for="search">Search tutorial sections</label>
+        <input id="search" type="search"
+          placeholder="Search aircraft or simulator…" data-filter>
+      </div>
+
+      <div class="cards" data-list>
+        ${tutorialAircraft.map(aircraft => {
+          const count = all.tutorials.filter(
+            x => x.aircraft === aircraft.name
+          ).length;
+
+          return `
+            <a class="card" href="/tutorials/aircraft/${aircraft.slug}/">
+              <div class="cardmedia">
+                <img src="${esc(aircraft.image)}"
+                  alt="${esc(aircraft.name)}"
+                  loading="lazy"
+                  style="width:100%;height:100%;object-fit:cover">
+              </div>
+              <div class="cardbody">
+                ${pill(aircraft.simulator)}
+                <h3>${esc(aircraft.name)}</h3>
+                <p>${count === 0
+                  ? 'Coming Soon'
+                  : count + (count === 1 ? ' tutorial available' : ' tutorials available')}</p>
+                <span class="cardmore">View Tutorials →</span>
+              </div>
+            </a>`;
+        }).join('')}
+      </div>
+
+      <p class="noresults" hidden>No matching tutorial sections found.</p>
+    </div>`;
+}
+function tutorialAircraftPage(aircraft) {
+  const items = all.tutorials.filter(
+    x => x.aircraft === aircraft.name
+  );
+
+  return `
+    <div class="wrap interior">
+      <a class="back" href="/tutorials/">
+        ← All Tutorial Sections
+      </a>
+
+      <div class="pagetop">
+        <span class="eyebrow">BIZJET PILOT FLIGHT TRAINING</span>
+        <h1>${esc(aircraft.name)}</h1>
+        ${pill(aircraft.simulator)}
+        <p>Explore practical tutorials, procedures and training guides for ${esc(aircraft.name)}.</p>
+      </div>
+
+      <div class="filterrow">
+        <label for="search">Search tutorials</label>
+        <input id="search" type="search"
+          placeholder="Search tutorials…" data-filter>
+      </div>
+
+      <div class="cards" data-list>
+        ${items.length
+          ? items.map(card).join('')
+          : `<div class="empty">
+              <h3>Coming Soon</h3>
+              <p>Tutorials for this section are currently in development. Please check back soon.</p>
+            </div>`}
+      </div>
+
+      <p class="noresults" hidden>No matching tutorials found.</p>
+    </div>`;
+}
+
+for (const aircraft of tutorialAircraft) {
+  write(
+    '/tutorials/aircraft/' + aircraft.slug + '/',
+    shell(
+      aircraft.name + ' Tutorials',
+      tutorialAircraftPage(aircraft),
+      'Tutorials'
+    )
+  );
+}
 function listing(type,title,subtitle){const items=all[type];return `<div class="wrap interior"><div class="pagetop"><span class="eyebrow">BIZJET PILOT</span><h1>${title}</h1><p>${subtitle}</p></div><div class="filterrow"><label for="search">Search ${esc(title.toLowerCase())}</label><input id="search" type="search" placeholder="Search articles…" data-filter></div><div class="cards" data-list>${items.length?items.map(card).join(''):'<p>No published posts yet. Check back soon.</p>'}</div><p class="noresults" hidden>No matching articles found.</p></div>`}
-for(const [type,title,subtitle] of [['news','News','Updates from business jet flight simulation, developers, aircraft and scenery releases.'],['reviews','Reviews','Independent assessments of aircraft, airports, software and flight simulation hardware.'],['tutorials','Tutorials','Practical guides to flight planning, avionics, aircraft operation and online flying.']]){write('/'+type+'/',shell(title,listing(type,title,subtitle),title));for(const x of all[type]){const body=`<div class="wrap article"><a class="back" href="/${type}/">← All ${type}</a><span class="eyebrow">${esc(x.category||type)}</span><h1>${esc(x.title)}</h1><p class="lede">${esc(x.summary||'')}</p><div class="meta">${esc(x.date||'')} ${x.simulator?' · '+esc(x.simulator):''}</div><div class="articlebody">${md(x.body)}${x.article_image?`<figure style="margin:2rem 0"><img src="${esc(x.article_image)}" alt="${esc(x.image_caption||x.title)}" style="display:block;width:100%;height:auto;border-radius:12px">${x.image_caption?`<figcaption style="margin-top:.75rem;text-align:center;font-size:.9rem;color:#64748b">${esc(x.image_caption)}</figcaption>`:''}</figure>`:''}</div>${x.youtube_url?`<p><a class="btn" rel="noopener noreferrer" target="_blank" href="${esc(x.youtube_url)}">Watch on YouTube ↗</a></p>`:''}<a class="back" href="/${type}/">← Back to ${type}</a></div>`;write('/'+type+'/'+x.slug+'/',shell(x.title,body,title,x.summary||desc));}}
+for(const [type,title,subtitle] of [['news','News','Updates from business jet flight simulation, developers, aircraft and scenery releases.'],['reviews','Reviews','Independent assessments of aircraft, airports, software and flight simulation hardware.'],['tutorials','Tutorials','Practical guides to flight planning, avionics, aircraft operation and online flying.']]){write('/'+type+'/',shell(title,type==='tutorials'?tutorialLanding():listing(type,title,subtitle),title));for(const x of all[type]){const body=`<div class="wrap article">${x.pdf_url?`<p><a class="btn outline" href="${esc(x.pdf_url)}" target="_blank" rel="noopener noreferrer">Download PDF Guide ↓</a></p>`:''}<a class="back" href="${type==='tutorials' && tutorialAircraft.some(a=>a.name===x.aircraft)?'/tutorials/aircraft/'+tutorialAircraft.find(a=>a.name===x.aircraft).slug+'/':'/'+type+'/'}">← Back to ${type==='tutorials'?(x.aircraft||'Tutorials'):type}</a><span class="eyebrow">${esc(x.category||type)}</span><h1>${esc(x.title)}</h1><p class="lede">${esc(x.summary||'')}</p><div class="meta">${esc(x.date||'')} ${x.simulator?' · '+esc(x.simulator):''}</div><div class="articlebody">${md(x.body)}${x.article_image?`<figure style="margin:2rem 0"><img src="${esc(x.article_image)}" alt="${esc(x.image_caption||x.title)}" style="display:block;width:100%;height:auto;border-radius:12px">${x.image_caption?`<figcaption style="margin-top:.75rem;text-align:center;font-size:.9rem;color:#64748b">${esc(x.image_caption)}</figcaption>`:''}</figure>`:''}</div>${x.youtube_url?`<p><a class="btn" rel="noopener noreferrer" target="_blank" href="${esc(x.youtube_url)}">Watch on YouTube ↗</a></p>`:''}<a class="back" href="/${type}/">← Back to ${type}</a></div>`;write('/'+type+'/'+x.slug+'/',shell(x.title,body,title,x.summary||desc));}}
 write('/live-streams/',shell('Live Streams',`<div class="wrap interior"><div class="pagetop"><span class="eyebrow">FLIGHT DECK LIVE</span><h1>Live Streams</h1><p>Weekly business jet flying, flight planning, online ATC and general flying chat.</p></div><div class="streamfeature standalone"><div><h2>Next departure</h2>${nextStream
   ? `<p><strong>${esc(nextStream.title)}</strong></p>
      <p>${esc(nextStream.from)} → ${esc(nextStream.to)} · ${esc(nextStream.aircraft)} · ${esc(nextStream.simulator)}</p>
