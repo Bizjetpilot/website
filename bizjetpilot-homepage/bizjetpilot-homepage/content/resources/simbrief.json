@@ -1,0 +1,14 @@
+{
+  "title": "SimBrief",
+  "slug": "simbrief",
+  "status": "published",
+  "date": "2026-12-13",
+  "category": "Flight Planning & Navigation",
+  "resource_type": "External Website",
+  "aircraft": "General Flight Simulation",
+  "simulator": "MSFS 2024 & X-Plane 12",
+  "provider": "Navigraph",
+  "summary": "Free flight planning and operational flight plan generation for realistic virtual business aviation.",
+  "body": "SimBrief is a comprehensive flight planning platform provided by Navigraph.\n\nKey features include:\n\n- Operational Flight Plan (OFP) generation.\n\n- Flight route planning.\n\n- Fuel and payload calculations.\n\n- Weather and NOTAM information.\n\n- Custom aircraft performance profiles.\n\n- Flight plan exports and integration with compatible aircraft.\n\nFor business jet pilots, custom aircraft profiles are particularly useful for achieving more realistic flight planning, fuel calculations and aircraft performance.",
+  "website_url": "\thttps://www.simbrief.com/"
+}
