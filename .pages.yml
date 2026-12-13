@@ -38,58 +38,58 @@ content:
       - { name: summary, label: Summary, type: text }
       - { name: body, label: Review, type: rich-text }
       - { name: youtube_url, label: YouTube URL, type: string }
-   - name: tutorials
-     label: Tutorials
-     type: collection
-     path: bizjetpilot-homepage/bizjetpilot-homepage/content/tutorials
-     format: json
-     extension: json
-     filename: "{slug}.json"
-     fields:
-       - { name: title, label: Title, type: string, required: true }
-       - { name: slug, label: URL slug, type: string, required: true }
-       - { name: status, label: Status, type: select, options: { values: [draft, published] } }
-       - { name: date, label: Date, type: date }
-       - name: aircraft
-         label: Aircraft
-         type: select
-         options:
-           values:
-             - iniBuilds Global Jet
-             - Cessna Citation Longitude
-             - Cirrus Vision Jet SF50
-             - Embraer Praetor 600
-             - Embraer Phenom 300E
-             - Cessna Citation X
-             - Bombardier Challenger 650
-             - Airbus ACJ
-             - General Flight Simulation
-       - name: category
-         label: Category
-         type: select
-         options:
-           values:
-             - Cockpit Preparation
-             - Aircraft Systems
-             - Avionics & FMS
-             - Flight Planning
-             - Take-off & Climb
-             - Cruise
-             - Approach & Landing
-             - General Tutorials
-       - name: simulator
-         label: Simulator
-         type: select
-         options:
-           values:
-             - MSFS 2024
-             - X-Plane 12
-             - MSFS 2024 & X-Plane 12
-       - { name: thumbnail, label: Thumbnail image, type: image }
-       - { name: summary, label: Summary, type: text }
-       - { name: body, label: Tutorial, type: rich-text }
-       - { name: youtube_url, label: YouTube URL, type: string }
-       - { name: pdf_url, label: Downloadable PDF URL, type: string }
+  - name: tutorials
+    label: Tutorials
+    type: collection
+    path: bizjetpilot-homepage/bizjetpilot-homepage/content/tutorials
+    format: json
+    extension: json
+    filename: "{slug}.json"
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: slug, label: URL slug, type: string, required: true }
+      - { name: status, label: Status, type: select, options: { values: [draft, published] } }
+      - { name: date, label: Date, type: date }
+      - name: aircraft
+        label: Aircraft
+        type: select
+        options:
+          values:
+            - iniBuilds Global Jet
+            - Cessna Citation Longitude
+            - Cirrus Vision Jet SF50
+            - Embraer Praetor 600
+            - Embraer Phenom 300E
+            - Cessna Citation X
+            - Bombardier Challenger 650
+            - Airbus ACJ
+            - General Flight Simulation
+      - name: category
+        label: Category
+        type: select
+        options:
+          values:
+            - Cockpit Preparation
+            - Aircraft Systems
+            - Avionics & FMS
+            - Flight Planning
+            - Take-off & Climb
+            - Cruise
+            - Approach & Landing
+            - General Tutorials
+      - name: simulator
+        label: Simulator
+        type: select
+        options:
+          values:
+            - MSFS 2024
+            - X-Plane 12
+            - MSFS 2024 & X-Plane 12
+      - { name: thumbnail, label: Thumbnail image, type: image }
+      - { name: summary, label: Summary, type: text }
+      - { name: body, label: Tutorial, type: rich-text }
+      - { name: youtube_url, label: YouTube URL, type: string }
+      - { name: pdf_url, label: Downloadable PDF URL, type: string }
   - name: streams
     label: Live Streams
     type: collection
