@@ -112,3 +112,67 @@ content:
       - { name: thumbnail, label: Stream thumbnail, type: image }
       - { name: youtube_url, label: YouTube URL, type: string }
       - { name: twitch_url, label: Twitch URL, type: string }
+  - name: resources
+    label: Resources
+    type: collection
+    path: bizjetpilot-homepage/bizjetpilot-homepage/content/resources
+    format: json
+    extension: json
+    filename: "{slug}.json"
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: slug, label: URL slug, type: string, required: true }
+      - { name: status, label: Status, type: select, options: { values: [draft, published] } }
+      - { name: date, label: Date, type: date }
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values:
+            - Flight Simulators
+            - Flight Planning & Navigation
+            - Aircraft Resources
+            - Checklists & Quick Reference Guides
+            - Online Flying
+            - Flight Simulation Utilities
+            - Aircraft Developers
+            - Airports & Scenery
+      - name: resource_type
+        label: Resource Type
+        type: select
+        required: true
+        options:
+          values:
+            - External Website
+            - Downloadable Document
+            - Reference Article
+      - name: aircraft
+        label: Aircraft
+        type: select
+        options:
+          values:
+            - General Flight Simulation
+            - iniBuilds Global Jet
+            - Cessna Citation Longitude
+            - Cirrus Vision Jet SF50
+            - Embraer Praetor 600
+            - Embraer Phenom 300E
+            - Cessna Citation X
+            - Bombardier Challenger 650
+            - Airbus ACJ
+      - name: simulator
+        label: Simulator
+        type: select
+        options:
+          values:
+            - MSFS 2024
+            - X-Plane 12
+            - MSFS 2024 & X-Plane 12
+            - Simulator Independent
+      - { name: provider, label: Provider or Author, type: string }
+      - { name: thumbnail, label: Thumbnail image, type: image }
+      - { name: summary, label: Summary, type: text }
+      - { name: body, label: Resource Information, type: rich-text }
+      - { name: website_url, label: Website URL, type: string }
+      - { name: pdf_url, label: Downloadable PDF URL, type: string }      
