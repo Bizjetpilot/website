@@ -228,10 +228,10 @@ function resourceCard(x) {
   };
 
   const labels = {
-    'External Website': 'Visit Website ↗',
-    'Downloadable Document': 'View Download ↓',
-    'Reference Article': 'Read Article →'
-  };
+   'External Website': 'View Resource →',
+   'Downloadable Document': 'View Document →',
+   'Reference Article': 'Read Article →'
+ };
 
   const media = x.thumbnail
     ? `<img src="${esc(x.thumbnail)}"
