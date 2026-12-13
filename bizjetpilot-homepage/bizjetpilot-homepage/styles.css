@@ -22,3 +22,20 @@
 [hidden] {
   display: none !important;
 }
+/* Resources category filter */
+.filterrow select {
+  width: 100%;
+  max-width: 420px;
+  padding: 12px 14px;
+  background: #ffffff;
+  color: #062c32;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.filterrow select:focus {
+  outline: 2px solid #a3e635;
+  outline-offset: 2px;
+}
