@@ -522,6 +522,24 @@ write('/contact/',shell('Contact',`<div class="wrap interior narrow"><div class=
 </form>
 </section></div>`,'Contact'));
 
+write('/subscribe/',shell('Subscribe',`<div class="wrap interior narrow">
+<h1>Subscribe</h1>
+
+<p>Stay connected with BizJet Pilot and receive the latest updates from the world of virtual business aviation, tailored to your interests.</p>
+
+<iframe
+  title="BizJet Pilot subscription form"
+  width="100%"
+  height="1600"
+  src="https://541b8a1a.sibforms.com/v2/serve/MUIFAOuNKGYRmqngvVtbOs4jvdezMh7Vo3BYNaYP6EK9v64-jKOuNaRZc7s4SzPDQJHPcxTmhm5NrrEfyo3UzZnSC9og0jEvKNe6Rr3NjmKTkKIm81i0041lwJf8Ie8MUccEVthetJEBaVP5TW-dCG3w5Ykgt7Wf9uIwH9ThoxWLYRZRzr6pxyFNEvAVSTwI10m60NtANXT1NaHWWQ=="
+  frameborder="0"
+  scrolling="auto"
+  style="display:block;width:100%;max-width:600px;margin:24px auto;border:0;">
+</iframe>
+
+</div>`,'Subscribe'));
+
+
 write('/privacy/',shell('Privacy',`<div class="wrap interior narrow">
 <h1>Privacy Policy</h1>
 
