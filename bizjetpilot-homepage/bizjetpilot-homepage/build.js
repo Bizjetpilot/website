@@ -521,31 +521,137 @@ write('/contact/',shell('Contact',`<div class="wrap interior narrow"><div class=
 <button class="btn" type="submit">Send message</button>
 </form>
 </section></div>`,'Contact'));
+
 write('/privacy/',shell('Privacy',`<div class="wrap interior narrow">
 <h1>Privacy Policy</h1>
-<p><strong>BizJet Pilot</strong> is a flight simulation website covering business aviation, livestreams, news, reviews and tutorials.</p>
+
+<p><strong>Last updated:</strong> 25 December 2026</p>
+
+<p><strong>BizJet Pilot</strong> is a flight simulation website covering business aviation, livestreams, news, reviews, tutorials and downloadable resources.</p>
+
+<h2>Who we are</h2>
+
+<p>BizJet Pilot is operated by Simon Forrister, based in the United Kingdom, who is the data controller responsible for the personal information processed through this website.</p>
+
+<p>For privacy enquiries, please contact <a href="mailto:contact@bizjetpilot.me">contact@bizjetpilot.me</a>.</p>
 
 <h2>Website hosting</h2>
+
 <p>This website is hosted by Cloudflare Pages. Cloudflare may process technical information, including IP addresses and request logs, to deliver, secure and operate the website.</p>
 
+<h2>Email subscriptions</h2>
+
+<p>Visitors may voluntarily subscribe to receive email updates from BizJet Pilot based on their selected interests, including:</p>
+
+<ul>
+<li>News</li>
+<li>Reviews</li>
+<li>Tutorials</li>
+<li>Resources</li>
+<li>Live Streams</li>
+</ul>
+
+<p>When you subscribe, we collect your email address, first name if provided, subscription preferences and information necessary to record and manage your consent.</p>
+
+<p>We use this information to administer your subscription and deliver the communications you have requested.</p>
+
+<h2>Lawful basis for processing</h2>
+
+<p>We process personal information for email subscriptions on the basis of your consent under the UK General Data Protection Regulation (UK GDPR).</p>
+
+<p>We use a double opt-in process, requiring you to confirm your subscription by clicking a verification link sent to your email address.</p>
+
+<p>You may withdraw your consent at any time. Withdrawal does not affect the lawfulness of processing carried out before consent was withdrawn.</p>
+
+<p>Where necessary, technical information may be processed on the basis of our legitimate interests in operating, maintaining and protecting the website and subscription service.</p>
+
+<h2>Email delivery and subscription management</h2>
+
+<p>BizJet Pilot uses Brevo to manage mailing lists, subscriber preferences and email communications.</p>
+
+<p>Brevo processes subscriber information on our behalf to provide these services. Brevo may also process certain information for its own platform security and other purposes described in its privacy policy.</p>
+
+<p>Further information is available in the <a href="https://www.brevo.com/legal/privacypolicy/">Brevo Privacy Policy</a>.</p>
+
+<h2>Cloudflare Turnstile</h2>
+
+<p>Our subscription form uses Cloudflare Turnstile to help prevent automated submissions, spam and abuse.</p>
+
+<p>Cloudflare may process technical information relating to your browser, device and connection to determine whether a submission is genuine.</p>
+
+<p>Further information is available in the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>.</p>
+
 <h2>Google and YouTube integration</h2>
+
 <p>BizJet Pilot uses the YouTube Data API to manage livestreams on the BizJet Pilot YouTube channel. The integration is operated by the website owner and is not available for visitors to connect their own YouTube accounts.</p>
+
 <p>When the website owner authorises the integration through Google, the application may access YouTube channel information and create or manage scheduled livestreams, including their titles, descriptions, scheduled times and thumbnails.</p>
+
 <p>Google OAuth authorisation credentials are used to authenticate these requests. They are not displayed to website visitors or intentionally published in the website's source code.</p>
+
 <p>The integration does not request access to visitors' Google accounts. Visitors do not need to sign in with Google to use this website.</p>
 
 <h2>Data sharing and retention</h2>
-<p>Authorisation credentials are used only to operate the YouTube integration. They are not sold or used for advertising. Credentials are retained while the integration is authorised and may be deleted when the integration is disconnected.</p>
+
+<p>BizJet Pilot does not sell subscriber personal information. Information may be shared with service providers where necessary to operate the website, manage subscriptions, deliver communications or comply with legal obligations.</p>
+
+<p>Subscriber information is retained while your subscription remains active. Unconfirmed subscription information is retained only for as long as necessary to administer the confirmation process.</p>
+
+<p>Following an unsubscribe request, limited information may be retained to record your withdrawal of consent, prevent further unwanted communications and meet applicable legal obligations.</p>
+
+<p>Google authorisation credentials are used only to operate the YouTube integration. They are not sold or used for advertising. Credentials are retained while the integration is authorised and may be deleted when the integration is disconnected.</p>
+
+<h2>International data transfers</h2>
+
+<p>Our third-party service providers may process personal information outside the United Kingdom. Where applicable, international transfers must be subject to appropriate safeguards under UK data protection legislation.</p>
+
+<p>You may contact us for further information about the safeguards applicable to your personal information.</p>
+
+<h2>Unsubscribing</h2>
+
+<p>You may unsubscribe from BizJet Pilot email communications at any time using the unsubscribe link included in our subscription emails or by contacting us directly.</p>
+
+<p>You may also contact us to request changes to your subscription preferences.</p>
+
+<h2>Your data protection rights</h2>
+
+<p>Under applicable UK data protection legislation, you may have the right to:</p>
+
+<ul>
+<li>Access your personal information.</li>
+<li>Request correction of inaccurate information.</li>
+<li>Request deletion of your personal information.</li>
+<li>Request restriction of processing.</li>
+<li>Object to certain processing activities.</li>
+<li>Request data portability where applicable.</li>
+<li>Withdraw your consent at any time.</li>
+</ul>
+
+<p>To exercise your rights, please contact <a href="mailto:contact@bizjetpilot.me">contact@bizjetpilot.me</a>.</p>
+
+<p>You also have the right to lodge a complaint with the Information Commissioner's Office (ICO), the UK data protection supervisory authority.</p>
+
+<p>Further information is available at <a href="https://ico.org.uk/">ico.org.uk</a>.</p>
 
 <h2>Third-party services</h2>
+
 <p>Links to YouTube, Twitch and other external services are subject to their respective privacy policies. Visitors who use those services should review the applicable policies.</p>
+
 <p>Google's privacy policy is available at <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 
 <h2>Contact</h2>
-<p>For questions about this privacy policy or the YouTube integration, please use the contact information provided on the BizJet Pilot website.</p>
+
+<p>For questions about this Privacy Policy, your subscription, your personal information or the YouTube integration, please contact:</p>
+
+<p><strong>Simon Forrister</strong><br>
+BizJet Pilot<br>
+United Kingdom<br>
+<a href="mailto:contact@bizjetpilot.me">contact@bizjetpilot.me</a></p>
 
 <h2>Updates</h2>
-<p>This policy may be updated when website features or data-processing practices change.</p>
+
+<p>This policy may be updated when website features, legal requirements or data-processing practices change. The revision date at the top of this page indicates when it was last updated.</p>
+
 </div>`,'Privacy'));
 fs.copyFileSync(path.join(root,'styles.css'),path.join(out,'styles.css'));fs.copyFileSync(path.join(root,'script.js'),path.join(out,'script.js'));
 fs.writeFileSync(path.join(out,'robots.txt'),'User-agent: *\nAllow: /\n');console.log('Built '+Object.values(all).flat().length+' published posts into '+out);
