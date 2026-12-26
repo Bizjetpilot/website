@@ -410,7 +410,7 @@ def main():
 
     print(f"Articles selected: {len(articles)}")
 
-      if args.mode == "draft":
+    if args.mode == "draft":
 
         if not args.preview_file:
             parser.error(
