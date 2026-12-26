@@ -52,3 +52,25 @@
   margin-bottom: 5px;
   max-width: 100%;
 }
+/* Subscribe navigation button */
+a.nav-subscribe {
+    background: var(--green);
+    color: var(--bg);
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-align: center;
+    transition: background 0.2s ease;
+}
+
+a.nav-subscribe:hover,
+a.nav-subscribe.active {
+    background: #b0f34d;
+    color: var(--bg);
+}
+
+a.nav-subscribe:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+}
