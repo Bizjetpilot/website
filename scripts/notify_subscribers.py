@@ -8,11 +8,12 @@ import subprocess
 from datetime import date
 from pathlib import Path
 from urllib.parse import quote, urljoin
-
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
 
 # ==================================================
 # BIZJET PILOT - EMAIL NOTIFICATION ENGINE
-# Version 0.1 - SAFE MODE / PREVIEW ONLY
+# # Version 0.2 - PREVIEW / DRAFT CAMPAIGNS
 # ==================================================
 
 SAFE_MODE = True
@@ -20,7 +21,12 @@ SAFE_MODE = True
 SITE_URL = "https://bizjetpilot.me"
 
 NEWS_LIST_ID = 5
+BREVO_API_URL = "https://api.brevo.com/v3"
 
+SENDER_NAME = "BizJet Pilot"
+SENDER_EMAIL = "contact@bizjetpilot.me"
+
+ALLOW_DRAFT_CREATION = True
 ROOT = Path(__file__).resolve().parent.parent
 
 NEWS_DIR = (
@@ -237,10 +243,99 @@ def generate_email(article):
     print(f"URL: {article_url}")
     print(f"Brevo target list: {NEWS_LIST_ID}")
     print(f"Preview: {preview_file.relative_to(ROOT)}")
-    print("SAFE MODE: No campaign created.")
-    print("SAFE MODE: No email sent.")
+    print("HTML email preview generated.")
+    print("No email sent during preview generation.")
 
     return preview_file
+
+# ==================================================
+# BREVO DRAFT CAMPAIGN CREATION
+# ==================================================
+
+def create_brevo_draft(article, preview_file):
+
+    if not ALLOW_DRAFT_CREATION:
+        raise RuntimeError(
+            "Draft campaign creation is disabled."
+        )
+
+    api_key = os.environ.get("BREVO_API_KEY")
+
+    if not api_key:
+        raise RuntimeError(
+            "BREVO_API_KEY is not configured."
+        )
+
+    html_content = preview_file.read_text(
+        encoding="utf-8"
+    )
+
+    campaign_name = (
+        f"TEST - BizJet Pilot News - "
+        f"{article['slug']}"
+    )
+
+    payload = {
+        "name": campaign_name,
+        "subject": f"BizJet Pilot News | {article['title']}",
+        "sender": {
+            "name": SENDER_NAME,
+            "email": SENDER_EMAIL
+        },
+        "type": "classic",
+        "htmlContent": html_content
+    }
+
+    request = Request(
+        f"{BREVO_API_URL}/emailCampaigns",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "accept": "application/json",
+            "content-type": "application/json",
+            "api-key": api_key
+        },
+        method="POST"
+    )
+
+    print("Creating Brevo draft campaign...")
+    print(f"Campaign: {campaign_name}")
+    print("No subscriber list assigned.")
+    print("No send or schedule operation requested.")
+
+    try:
+
+        with urlopen(request, timeout=30) as response:
+
+            result = json.loads(
+                response.read().decode("utf-8")
+            )
+
+            campaign_id = result.get("id")
+
+            if not campaign_id:
+                raise RuntimeError(
+                    "Brevo did not return a campaign ID."
+                )
+
+            print("PASS: Brevo draft campaign created.")
+            print(f"Campaign ID: {campaign_id}")
+            print("No email sent.")
+
+            return campaign_id
+
+    except HTTPError as error:
+
+        raise RuntimeError(
+            f"Brevo API error: HTTP {error.code}"
+        ) from None
+
+    except URLError:
+
+        raise RuntimeError(
+            "Brevo connection failed. Check Brevo "
+            "before retrying to avoid duplicate drafts."
+        ) from None
+
 
 
 # ==================================================
@@ -255,7 +350,12 @@ def main():
 
     parser.add_argument("--base")
     parser.add_argument("--head", default="HEAD")
-
+    parser.add_argument(
+        "--mode",
+        choices=["preview", "draft"],
+        default="preview",
+        help="Preview only or create a Brevo draft"
+    )
     parser.add_argument(
         "--preview-file",
         help="Generate a preview from an existing article"
@@ -265,8 +365,10 @@ def main():
 
     print("=" * 55)
     print("BIZJET PILOT - EMAIL NOTIFICATION ENGINE")
-    print("VERSION 0.1")
+    print("VERSION 0.2")
+    print(f"OPERATING MODE: {args.mode.upper()}")
     print("SAFE MODE: ENABLED")
+    print("LIVE SENDING: DISABLED")
     print("=" * 55)
 
     if not SAFE_MODE:
@@ -308,8 +410,26 @@ def main():
 
     print(f"Articles selected: {len(articles)}")
 
+      if args.mode == "draft":
+
+        if not args.preview_file:
+            parser.error(
+                "Draft mode requires an explicit test article."
+            )
+
+        if len(articles) != 1:
+            raise RuntimeError(
+                "Draft mode requires exactly one article."
+            )
+
     for article in articles:
-        generate_email(article)
+
+        preview_file = generate_email(article)
+
+        if args.mode == "draft":
+            create_brevo_draft(article, preview_file)
+        else:
+            print("PREVIEW MODE: No campaign created.")
 
     print("=" * 55)
     print("NOTIFICATION PROCESS COMPLETE")
