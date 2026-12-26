@@ -1,0 +1,105 @@
+
+name: Test Brevo API Connection
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-brevo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Test Brevo authentication and mailing lists
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+        shell: bash
+        run: |
+          python3 <<'PY'
+          import os
+          import json
+          import urllib.request
+          import urllib.error
+          import sys
+
+          api_key = os.environ.get("BREVO_API_KEY")
+
+          if not api_key:
+              sys.exit("FAIL: BREVO_API_KEY secret is missing.")
+
+          base_url = "https://api.brevo.com/v3"
+
+          def brevo_get(endpoint):
+              request = urllib.request.Request(
+                  base_url + endpoint,
+                  headers={
+                      "api-key": api_key,
+                      "accept": "application/json"
+                  },
+                  method="GET"
+              )
+
+              try:
+                  with urllib.request.urlopen(
+                      request, timeout=30
+                  ) as response:
+                      return json.load(response)
+
+              except urllib.error.HTTPError as error:
+                  sys.exit(
+                      f"FAIL: {endpoint} returned HTTP {error.code}"
+                  )
+
+              except urllib.error.URLError:
+                  sys.exit(f"FAIL: Connection error for {endpoint}")
+
+          print("========================================")
+          print("BIZJET PILOT - BREVO API CONNECTION TEST")
+          print("========================================")
+
+          account = brevo_get("/account")
+
+          print("PASS: API authentication successful.")
+          print("PASS: Brevo account access confirmed.")
+
+          expected_lists = {
+              4: "BizJet Pilot - All Subscribers",
+              5: "BizJet Pilot - News",
+              6: "BizJet Pilot - Reviews",
+              7: "BizJet Pilot - Tutorials",
+              8: "BizJet Pilot - Resources",
+              9: "BizJet Pilot - Live Streams"
+          }
+
+          print()
+          print("Checking mailing lists:")
+
+          failures = 0
+
+          for list_id, expected_name in expected_lists.items():
+              mailing_list = brevo_get(
+                  f"/contacts/lists/{list_id}"
+              )
+
+              actual_name = mailing_list.get("name", "")
+
+              if actual_name == expected_name:
+                  print(f"PASS: List {list_id} - {actual_name}")
+              else:
+                  print(f"FAIL: List {list_id} name mismatch.")
+                  failures += 1
+
+          print()
+          print("========================================")
+
+          if failures:
+              sys.exit("FAIL: Mailing list verification failed.")
+
+          print("ALL CONNECTION TESTS PASSED")
+          print("No emails sent.")
+          print("No subscriber records modified.")
+          print("========================================")
+          PY
