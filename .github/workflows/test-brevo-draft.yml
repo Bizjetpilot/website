@@ -1,0 +1,103 @@
+name: Test Brevo Draft Campaign
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_draft:
+        description: 'Confirm creation of a TEST draft in Brevo'
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bizjetpilot-brevo-draft-test
+  cancel-in-progress: false
+
+jobs:
+  test-brevo-draft:
+
+    if: ${{ inputs.confirm_draft == true }}
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Locate test News article
+        shell: bash
+        run: |
+          python3 <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          news_dir = Path(
+              "bizjetpilot-homepage/"
+              "bizjetpilot-homepage/content/news"
+          )
+
+          target_slug = (
+              "flightfx-challenger-350-"
+              "december-2026-development-update"
+          )
+
+          matches = []
+
+          for path in news_dir.rglob("*.json"):
+
+              article = json.loads(
+                  path.read_text(encoding="utf-8-sig")
+              )
+
+              if (
+                  article.get("slug") == target_slug
+                  and article.get("status") == "published"
+              ):
+                  matches.append(path)
+
+          if len(matches) != 1:
+              raise SystemExit(
+                  f"FAIL: Expected one article, "
+                  f"found {len(matches)}."
+              )
+
+          path = matches[0]
+
+          print(f"PASS: Test article located: {path}")
+
+          with open(
+              os.environ["GITHUB_ENV"],
+              "a",
+              encoding="utf-8"
+          ) as env_file:
+              env_file.write(f"ARTICLE_FILE={path}\n")
+
+          PY
+
+      - name: Create Brevo TEST draft campaign
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BIZJET_LOGO_URL: https://bizjetpilot.me/assets/bizjetpilot-logo.png
+        run: |
+          python3 scripts/notify_subscribers.py \
+            --mode draft \
+            --preview-file "$ARTICLE_FILE"
+
+      - name: Upload email preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: bizjetpilot-brevo-draft-preview
+          path: email-previews/*.html
+          if-no-files-found: error
+          retention-days: 7
