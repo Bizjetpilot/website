@@ -2,12 +2,18 @@ name: Check News Campaign (Read Only)
 
 on:
   workflow_dispatch:
+    inputs:
+      slug:
+        description: 'News URL slug (leave blank for Challenger 350 test)'
+        type: string
+        required: false
 
 permissions:
   contents: read
 
 jobs:
   check-news:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -19,18 +25,40 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Verify Challenger 350 and Brevo TEST campaign 12
+      - name: Check the published article and matching Brevo campaigns
         shell: bash
         env:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           BIZJET_LOGO_URL: https://bizjetpilot.me/assets/bizjetpilot-logo.png
-          ARTICLE: bizjetpilot-homepage/bizjetpilot-homepage/content/news/flightfx-reveals-major-challenger-350-development-progress-for-msfs-2024.json
+          NEWS_SLUG: ${{ inputs.slug }}
         run: |
           set -euo pipefail
           log="$RUNNER_TEMP/news-check.log"
-          python3 scripts/notify_subscribers.py --mode check --preview-file "$ARTICLE" | tee "$log"
-          if ! grep -Fxq 'Existing TEST campaign(s): #12' "$log"; then
-            echo 'FAIL: Expected exactly one matching TEST campaign, #12.'
-            exit 1
+
+          if [[ -z "$NEWS_SLUG" ]]; then
+            export NEWS_SLUG=flightfx-challenger-350-december-2026-development-update
+            baseline=true
+          else
+            baseline=false
           fi
-          echo 'PASS: Found only TEST campaign #12. No draft created.'
+
+          article=$(python3 - <<'PY'
+          import os
+          from scripts.notify_subscribers import published_articles
+
+          slug = os.environ["NEWS_SLUG"].strip()
+          matches = [path for path, item in published_articles("HEAD").items()
+                     if item["slug"] == slug]
+          if len(matches) != 1:
+              raise SystemExit("Expected exactly one published article. Check the URL slug.")
+          print(matches[0])
+          PY
+          )
+
+          python3 scripts/notify_subscribers.py --mode check \
+            --preview-file "$article" | tee "$log"
+
+          if [[ "$baseline" == true ]]; then
+            grep -Fxq 'Existing TEST campaign(s): #12' "$log"
+            echo 'PASS: Found only TEST campaign #12. No draft created.'
+          fi
