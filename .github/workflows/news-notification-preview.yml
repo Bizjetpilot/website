@@ -1,0 +1,73 @@
+name: News Email Preview (SAFE MODE)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'bizjetpilot-homepage/bizjetpilot-homepage/content/news/*.json'
+  workflow_dispatch:
+    inputs:
+      replay:
+        description: 'News change to replay'
+        type: choice
+        required: true
+        options:
+          - 'Challenger 350 - new article'
+          - 'Praetor 600 - existing article edit'
+
+permissions:
+  contents: read
+
+jobs:
+  news-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Generate previews for newly published News
+        shell: bash
+        env:
+          BIZJET_LOGO_URL: https://bizjetpilot.me/assets/bizjetpilot-logo.png
+          BASE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.event.after }}
+          REPLAY: ${{ inputs.replay }}
+        run: |
+          set -euo pipefail
+
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            case "$REPLAY" in
+              'Challenger 350 - new article')
+                HEAD_SHA=d4481e3d3d71eaf8ab753532207248f34cea20ea ;;
+              'Praetor 600 - existing article edit')
+                HEAD_SHA=6b95c6198871d965e52959d279a3f524f634dac0 ;;
+              *)
+                echo "Unknown test case."
+                exit 1 ;;
+            esac
+            BASE_SHA="$HEAD_SHA^"
+          fi
+
+          if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ || -z "$HEAD_SHA" ]]; then
+            echo "No valid comparison available. Stopping without generating previews."
+            exit 1
+          fi
+
+          python3 scripts/notify_subscribers.py --mode preview \
+            --base "$BASE_SHA" --head "$HEAD_SHA"
+
+      - name: Upload email previews
+        if: ${{ hashFiles('email-previews/*.html') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: bizjetpilot-news-email-preview
+          path: email-previews/*.html
+          if-no-files-found: error
+          retention-days: 7
