@@ -348,6 +348,9 @@ def create_brevo_draft(article, preview_file, *, check_only=False):
     if check_only:
         print("CHECK MODE: Read-only. No campaign created.")
         return None
+    if matches["PRODUCTION"]:
+        print("SKIP: Existing PRODUCTION campaign. No new draft created.")
+        return None
     if matches["TEST"]:
         print("SKIP: Existing TEST campaign. No new draft created.")
         return None
