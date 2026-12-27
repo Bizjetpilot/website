@@ -1,0 +1,41 @@
+name: Test News Publication Detection
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-detection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Check new publication and existing article edit
+        shell: bash
+        env:
+          BIZJET_LOGO_URL: https://bizjetpilot.me/assets/bizjetpilot-logo.png
+        run: |
+          set -euo pipefail
+          published=d4481e3d3d71eaf8ab753532207248f34cea20ea
+          edited=6b95c6198871d965e52959d279a3f524f634dac0
+
+          python3 scripts/notify_subscribers.py --mode preview \
+            --base "$published^" --head "$published" | tee "$RUNNER_TEMP/new.log"
+          grep -Fxq 'Articles selected: 1' "$RUNNER_TEMP/new.log"
+          test -s email-previews/flightfx-challenger-350-december-2026-development-update.html
+          echo 'PASS: New Challenger 350 article selected.'
+
+          python3 scripts/notify_subscribers.py --mode preview \
+            --base "$edited^" --head "$edited" | tee "$RUNNER_TEMP/edit.log"
+          grep -Fxq 'Articles selected: 0' "$RUNNER_TEMP/edit.log"
+          echo 'PASS: Praetor 600 edit ignored.'
