@@ -45,11 +45,14 @@ def validate_article(article, filename):
         raise ValueError(f"Expected a News article object: {filename}")
     if not is_published(article):
         return article
-    slug = article.get("slug")
-    if not isinstance(slug, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", slug):
+     slug = article.get("slug")
+    if not isinstance(slug, str):
         raise ValueError(f"Missing or invalid News slug: {filename}")
-    # Match build.js, including uppercase letters, underscores and repeated dashes.
-    slug = re.sub(r"[-_]+", "-", slug.lower()).strip("-")
+
+    # Match build.js: convert punctuation and spaces to single hyphens.
+    slug = re.sub(r"[^a-z0-9]+", "-", slug.lower()).strip("-")
+    if not slug:
+        raise ValueError(f"Missing or invalid News slug: {filename}")
     title = article.get("title")
     if not isinstance(title, str) or not title.strip() or re.search(r"[\r\n]", title):
         raise ValueError(f"Missing or invalid News headline: {filename}")
