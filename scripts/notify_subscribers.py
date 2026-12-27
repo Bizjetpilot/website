@@ -45,7 +45,7 @@ def validate_article(article, filename):
         raise ValueError(f"Expected a News article object: {filename}")
     if not is_published(article):
         return article
-     slug = article.get("slug")
+    slug = article.get("slug")
     if not isinstance(slug, str):
         raise ValueError(f"Missing or invalid News slug: {filename}")
 
