@@ -1,0 +1,36 @@
+name: Check News Campaign (Read Only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Verify Challenger 350 and Brevo TEST campaign 12
+        shell: bash
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BIZJET_LOGO_URL: https://bizjetpilot.me/assets/bizjetpilot-logo.png
+          ARTICLE: bizjetpilot-homepage/bizjetpilot-homepage/content/news/flightfx-reveals-major-challenger-350-development-progress-for-msfs-2024.json
+        run: |
+          set -euo pipefail
+          log="$RUNNER_TEMP/news-check.log"
+          python3 scripts/notify_subscribers.py --mode check --preview-file "$ARTICLE" | tee "$log"
+          if ! grep -Fxq 'Existing TEST campaign(s): #12' "$log"; then
+            echo 'FAIL: Expected exactly one matching TEST campaign, #12.'
+            exit 1
+          fi
+          echo 'PASS: Found only TEST campaign #12. No draft created.'
