@@ -6,6 +6,7 @@
   "category": "Flight Planning & Navigation",
   "resource_type": "External Website",
   "provider": "Alexander Barthel",
+  "thumbnail": "/assets/Little Nav Map.jpg",
   "summary": "Free flight planning, moving-map and navigation software for flight simulation enthusiasts.",
   "website_url": "https://albar965.github.io/littlenavmap.html"
 }
