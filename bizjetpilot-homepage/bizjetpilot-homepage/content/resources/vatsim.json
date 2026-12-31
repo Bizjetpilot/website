@@ -8,6 +8,7 @@
   "aircraft": "General Flight Simulation",
   "simulator": "MSFS 2024 & X-Plane 12",
   "provider": "Vatsim",
+  "thumbnail": "/assets/Vatsim.jpg",
   "summary": "A worldwide online flying network providing live air traffic control and realistic aviation communications.",
   "website_url": "https://vatsim.net/"
 }
