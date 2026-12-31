@@ -14,7 +14,22 @@ content:
       - { name: slug, label: URL slug, type: string, required: true }
       - { name: status, label: Status, type: select, options: { values: [draft, published] } }
       - { name: date, label: Date, type: date }
-      - { name: category, label: Category, type: string }
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values:
+            - News
+            - Release
+            - Update
+            - In Development
+            - Site News
+            - Aircraft Enhancement
+            - Airports & Scenery
+            - Software & Utilities
+            - Simulator News
+            - Community News
       - { name: simulator, label: Simulator, type: string }
       - { name: thumbnail, label: Thumbnail image, type: image }
       - { name: summary, label: Summary, type: text }
@@ -138,6 +153,7 @@ content:
             - Flight Simulation Utilities
             - Aircraft Developers
             - Airports & Scenery
+            - Community Enhancements
       - name: resource_type
         label: Resource Type
         type: select
