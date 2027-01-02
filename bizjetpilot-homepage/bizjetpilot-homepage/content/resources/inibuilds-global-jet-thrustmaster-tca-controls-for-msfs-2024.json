@@ -1,7 +1,7 @@
 {
   "title": "iniBuilds Global Jet – Thrustmaster TCA Controls for MSFS 2024",
   "slug": "global-jet-tca-controls",
-  "status": "draft",
+  "status": "published",
   "date": "2027-01-02",
   "category": "Checklists & Quick Reference Guides",
   "resource_type": "Downloadable Document",
@@ -9,5 +9,6 @@
   "simulator": "MSFS 2024",
   "provider": "BizJet Pilot",
   "thumbnail": "/assets/Thrustmaster TCA Captains Pack.png",
+  "summary": "Set up your Thrustmaster TCA sidestick, throttle quadrant and Saitek rudder pedals for the iniBuilds Global Jet in MSFS 2024. Includes illustrated instructions and a printable settings sheet.",
   "pdf_url": "/assets/pdfs/global-jet-tca-controls.pdf"
 }
